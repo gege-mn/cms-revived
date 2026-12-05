@@ -80,16 +80,17 @@ h2 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.0
   padding-bottom: clamp(32px, 6vh, 64px);
 }
 .stage { display: grid; grid-template-rows: auto 1fr auto; gap: 28px; height: min(78svh, 760px); min-height: 520px; }
-.tape { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; align-items: flex-start; }
+.tape { display: flex; flex-wrap: nowrap; gap: clamp(4px, 1.5vw, 8px); min-height: 52px; align-items: flex-start; }
 .tape kbd, .tape code {
   font: 500 20px/1 var(--sans);
-  min-width: 46px; height: 48px; padding: 0 12px;
+  flex: 0 1 46px; min-width: 0; height: 48px; padding: 0 4px; white-space: nowrap;
   display: inline-flex; align-items: center; justify-content: center;
   border-radius: 9px;
 }
 .tape kbd { background: var(--key); border: 1px solid var(--key-edge); border-bottom-width: 4px; color: var(--black); transition: transform .08s, background .08s, color .08s; }
 .tape kbd.down { transform: translateY(3px); border-bottom-width: 1px; background: var(--cobalt); border-color: var(--cobalt-deep); color: var(--white); }
-.tape code { font-size: 15px; border: 1.5px solid var(--cobalt); color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.tape code { border: 1.5px solid var(--cobalt); color: var(--cobalt); }
+.tape code.mvs { font-size: 12px; }
 .word { font-size: 120px; line-height: 1; white-space: nowrap; overflow: visible; min-height: 0; transition: opacity .25s; }
 .word.fade { opacity: 0; }
 .caption { display: flex; flex-direction: column; gap: 2px; font-size: 17px; }
@@ -388,7 +389,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; }
   const what = document.getElementById("cap-what");
   const font = document.getElementById("cap-font");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const hex = (ch) => "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+  // One Cyrillic letter per Unicode letter (ᠲᠩᠷᠢ → т нг р и); the invisible MVS shows by name.
+  const CYR = { "ᠠ": "а", "ᠡ": "э", "ᠢ": "и", "ᠣ": "о", "ᠤ": "у", "ᠥ": "ө", "ᠦ": "ү", "ᠧ": "е", "ᠨ": "н", "ᠩ": "нг", "ᠪ": "б", "ᠫ": "п", "ᠬ": "х", "ᠭ": "г", "ᠮ": "м", "ᠯ": "л", "ᠰ": "с", "ᠱ": "ш", "ᠲ": "т", "ᠳ": "д", "ᠴ": "ч", "ᠵ": "ж", "ᠶ": "й", "ᠷ": "р", "ᠸ": "в", "ᠹ": "ф", "ᠺ": "к", "ᠻ": "к", "ᠼ": "ц", "ᠽ": "з", "ᠾ": "х", "ᠿ": "ж", "ᡀ": "лх", "ᡁ": "зр", "ᡂ": "чи", "\u180E": "MVS" };
+  const chip = (ch) => { const c = el("code", CYR[ch] ?? ch); if (ch === "\u180E") c.className = "mvs"; return c; };
   const el = (tag, txt) => { const e = document.createElement(tag); e.textContent = txt; return e; };
 
   const legacy = (w, typed) => {
@@ -400,7 +403,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 28px; }
   const unicode = (w) => {
     word.className = "word mongol f-" + w.cut;
     word.textContent = w.text;
-    tape.replaceChildren(...[...w.text].map((ch) => el("code", hex(ch))));
+    tape.replaceChildren(...[...w.text].map(chip));
     what.textContent = t2026.replaceAll("{n}", [...w.text].length);
     font.textContent = w.family;
   };
