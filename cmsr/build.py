@@ -24,7 +24,7 @@ from ufo2ft import compileTTF
 from ufoLib2 import Font
 from ufoLib2.objects import Component
 
-from . import config, neighbours
+from . import config, neighbours, vertical
 from .legacy import LegacyFont
 from .mapping import Mapping, Mark
 from .targets import CONTROLS, Target, targets
@@ -112,7 +112,8 @@ def build(cut_id: str, mapping: Mapping | None = None, *, strict: bool = False) 
     scale = legacy.units_per_em / 1000
     applySpecToFont(composer.compose(), ufo, initPadding=40 * scale, finaPadding=100 * scale)
     _letter_forms(ufo, mapping)
-    ufo.features.text = composer.asFeatureFile().asFea() + neighbours.features(ufo, found_rules, found_before)
+    features = composer.asFeatureFile().asFea() + neighbours.features(ufo, found_rules, found_before)
+    ufo.features.text = features + vertical.features(vertical.add(ufo))
 
     cut.output_path.parent.mkdir(parents=True, exist_ok=True)
     # The outlines come straight from a TrueType font: already quadratic and already in

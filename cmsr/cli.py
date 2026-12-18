@@ -29,12 +29,16 @@ def main() -> None:
     release.add_argument("label", help="added to the family name, so a snapshot installs beside later builds")
     release.add_argument("--final-name", action="store_true", help="keep the family name; the label goes in the version string")
 
+    compare = commands.add_parser("compare", help="what a build changes against a release: shaping of real text, glyphs, tables")
+    compare.add_argument("release", help="the release folder, e.g. releases/1.0.1")
+    compare.add_argument("build", nargs="?", help="the folder to hold to it (default dist/)")
+
     editor = commands.add_parser("editor", help="run the mapping editor")
     editor.add_argument("--port", type=int, default=8787)
     editor.add_argument("--open", action="store_true", help="open it in the browser")
 
     args = parser.parse_args()
-    commands_ = {"build": _build, "check": _check, "status": _status, "goldens": _goldens, "release": _release, "editor": _editor}
+    commands_ = {"build": _build, "check": _check, "status": _status, "goldens": _goldens, "release": _release, "compare": _compare, "editor": _editor}
     commands_[args.command](args)
 
 
@@ -101,7 +105,7 @@ COMPANION_FLOOR = 0.998  # share of the corpora, by frequency, it must draw as t
 
 
 def _check(args: argparse.Namespace) -> None:
-    from . import goldens
+    from . import goldens, vertical
     from .build import build
     from .check import run
     from .legacy import LegacyFont
@@ -127,6 +131,11 @@ def _check(args: argparse.Namespace) -> None:
             for golden in confirmed
             if not (result := goldens.check(golden, path, LegacyFont.open(cut_id))).passed
         ]
+        problems, largest = vertical.check(path)
+        print(f"  vertical: {'brackets turned' if not problems else 'FAIL'}, at most {largest} units from the line set sideways")
+        for problem in problems:
+            failed = True
+            print(f"    {problem}")
         pending = len(all_goldens) - len(confirmed)
         print(f"  goldens: {len(confirmed) - len(broken)}/{len(confirmed)} confirmed pass, {pending} pending")
         for golden, result in broken:
@@ -195,6 +204,14 @@ def _release(args: argparse.Namespace) -> None:
         ]
         print(f"{result.path.relative_to(config.ROOT)}  shaping {total - len(failures)}/{total}, left out {len(result.left_out)}")
     (config.DIST_DIR / "NOTES.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def _compare(args: argparse.Namespace) -> None:
+    from pathlib import Path
+
+    from .compare import run
+
+    raise SystemExit(1 if run(Path(args.release), Path(args.build) if args.build else config.DIST_DIR) else 0)
 
 
 def _status(args: argparse.Namespace) -> None:

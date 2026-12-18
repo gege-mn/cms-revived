@@ -80,6 +80,22 @@ terms (free for personal use, not to be sold), then what is left out and what is
 See the Alpha 5 release for the shape. Bump `VERSION` in `cmsr/config.py` for a version
 that should sort after the last one.
 
+A version (1.0.2, after 1.0.1) goes out with the companion, and the homepage wants both
+folders, `releases/<version>/` and `releases/legacy-<version>/`:
+
+```sh
+# VERSION = (1, 2) in cmsr/config.py, then
+uv run cmsr check --cut all
+uv run cmsr release "1.0.2" --final-name             # → releases/1.0.2/
+uv run cmsr compare releases/1.0.1 releases/1.0.2    # shaping of real text, glyphs, tables
+uv run cmsr build && mkdir releases/legacy-1.0.2 && cp dist/CMs*.ttf releases/legacy-1.0.2/
+uv run cmsr compare releases/legacy-1.0.1 releases/legacy-1.0.2
+```
+
+`compare` exits 1 when a text shapes differently or an old glyph changed, and lists what was
+added and which table fields moved. Write both NOTES.md and the CHANGELOG entry, commit, then
+tag (`v1.0.2`, `legacy-v1.0.2`), make the two GitHub releases and deploy the homepage.
+
 ## Checking against the reference
 
 `reference/NotoSansMongolian-Regular.ttf` (Noto v3, the new model) is for comparison only.

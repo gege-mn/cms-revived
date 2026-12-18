@@ -48,3 +48,5 @@ Alpha 5 is in production use. Start from what [docs/feedback.md](docs/feedback.m
 - [x] Released the companion as `legacy-v1.0.0` (2026-11-12), files in `releases/legacy-1.0.0/`.
 - [x] 1.0.1 and legacy 1.0.1 (2026-11-17): every golden reviewed at full size, Huree's and Urga's
       joins fixed; see [CHANGELOG.md](CHANGELOG.md).
+- [x] 1.0.2 and legacy 1.0.2 (2026-12-18): turned brackets for vertical text; see
+      [CHANGELOG.md](CHANGELOG.md).

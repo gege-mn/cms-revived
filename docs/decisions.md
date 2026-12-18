@@ -103,6 +103,15 @@ changes them. Dates are when each was decided.
   would be replaced. (Urga's pē and fē were once overwritten this way and had to be
   restored.)
 
+- **Brackets turn in vertical text** (2026-12-18, owner approved the prototype in Chromium).
+  Browsers stand U+3008 to U+300B upright (Vertical_Orientation Tr) and set the letters
+  sideways. Their `vert`/`vrt2` forms are the font's own outlines turned a quarter clockwise,
+  placed where the line set sideways puts them: about the middle of the line box, as browsers
+  centre a column, not the spine. So `vmtx` exists, and every other glyph gets what a browser
+  gives a font without it (an em, hung from the ascender); nothing set horizontally changes.
+  Untested on Windows, which takes the line box from usWin metrics: Urga's ascent there is
+  1157, not 1200, so its brackets may sit 0.013em off.
+
 ## Review
 
 - **Only the owner confirms.** `ok` / `fixed` in `mapping/goldens.toml` and `ok` in

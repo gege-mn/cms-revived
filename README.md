@@ -1,7 +1,7 @@
 # Gege CMs Revived
 
 **Gege CMs Ulaanbaatar Revived**, **Gege CMs Urga Revived** and **Gege CMs Huree Revived**.
-Latest: [1.0.1](https://github.com/gege-mn/cms-revived/releases/tag/v1.0.1), at
+Latest: [1.0.2](https://github.com/gege-mn/cms-revived/releases/tag/v1.0.2), at
 https://cms-revived.gege.mn. What changed: [CHANGELOG.md](CHANGELOG.md). Where it stands:
 [docs/state.md](docs/state.md).
 
@@ -72,6 +72,7 @@ uv run cmsr check           # build, then run the 3,689 shaping cases
 uv run cmsr status          # progress, conflicts, problems
 uv run cmsr goldens --add 10  # next goldens: common words with joins no golden checks yet
 uv run cmsr release "Alpha 6" --final-name  # snapshot into releases/ (docs/workflow.md)
+uv run cmsr compare releases/1.0.1          # what dist/ changes: shaping of real text, glyphs, tables
 ```
 
 The homepage, https://cms-revived.gege.mn, is built from the released fonts in `releases/` and

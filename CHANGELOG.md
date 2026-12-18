@@ -5,6 +5,37 @@ companion), newest first. Every shape is dEgi's 1998 outline, or a fix composed 
 outlines and drawn by the owner in Fontra; nothing is drawn freehand. Each release's own build
 report is `releases/<version>/NOTES.md`.
 
+## 1.0.2 (2026-12-18)
+
+Brackets in vertical text. Browsers set Mongolian sideways but stand 〈 〉 《 》 upright
+(U+3008 to U+300B), expecting the font to turn them. The fonts had no turned forms, so in
+Chrome and Edge (and in Safari, by WebKit's source) these brackets pointed across the column,
+each in a full em of space. Firefox turns them by itself and was right already. Every other glyph and every word set
+horizontally is exactly as in 1.0.1, so 1.0.2 installs over it.
+
+- **Turned brackets** (`u3008.vert` to `u300B.vert`): dEgi's own 〈 〉 《 》, turned a quarter
+  clockwise, nothing redrawn. They are used only in vertical text, through the `vert` and
+  `vrt2` features, and stand where setting the line sideways would put them.
+- **Vertical metrics** (`vhea`, `vmtx`), which the turned brackets need. Every other glyph gets
+  what a browser gave it before without them: an em of line box, hung from the ascender.
+
+### The companion: CMs Revived legacy 1.0.2
+
+Only its version number changed. Its brackets are typed with `<` and `>`, which browsers turn
+with the line already.
+
+### Checks
+
+- Shaping: 3548/3553 cases pass per cut, as in 1.0.1. Goldens: 103/103 confirmed in every cut.
+- `cmsr compare releases/1.0.1 releases/1.0.2`: 65,453 texts (every word and line of the two
+  news corpora, 3,361 of them with these brackets, the shaping cases and the goldens) shape
+  horizontally exactly as in 1.0.1 in every cut; no glyph changed. The tables differ only by
+  the four glyphs and their `vert`/`vrt2` lookup, `vhea` and `vmtx`, the counts that follow
+  from four more glyphs (and OS/2's average width, 2 units), and the version.
+- `cmsr check`: set vertically by HarfBuzz, each turned bracket's ink and advance are 0 units
+  from the bracket in the line set sideways. The owner saw them right in Chromium on 2026-12-18,
+in a prototype whose glyphs, lookups and vertical metrics are byte for byte these.
+
 ## 1.0.1 (2026-11-17)
 
 Fixes to joins and letters seen after 1.0.0, most of them in Huree. Huree had gaps and nicks too
